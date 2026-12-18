@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROYAL ARENA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loading">ROYAL ARENA<br><small>Loading battlefield...</small></div>
+
+  <header id="topbar">
+    <div class="brand">⚔ ROYAL ARENA</div>
+    <div class="timer" id="timer">03:00</div>
+    <div class="elixir">
+      <span>✦</span>
+      <div class="elixir-track">
+        <div id="elixirFill"></div>
+      </div>
+      <b id="elixirText">5 / 10</b>
+    </div>
+  </header>
+
+  <main>
+    <div id="battleInfo">
+      <div class="team blue">
+        <span>BLUE KINGDOM</span>
+        <b id="blueScore">3 TOWERS</b>
+      </div>
+      <div class="team red">
+        <span>RED KINGDOM</span>
+        <b id="redScore">3 TOWERS</b>
+      </div>
+    </div>
+
+    <div id="game">
+      <div id="message">CHOOSE A CARD</div>
+      <canvas id="battlefield"></canvas>
+      <div id="hint">Select a card, then click your side of the arena.</div>
+    </div>
+  </main>
+
+  <section id="bottomUI">
+    <div id="selectedInfo">SELECT A TROOP CARD</div>
+    <div id="cards"></div>
+    <div id="bottomBar">
+      <span>✦ ELIXIR</span>
+      <span id="elixirBottom">5 / 10</span>
+      <span id="status">READY FOR BATTLE</span>
+    </div>
+  </section>
+
+  <div id="resultScreen" class="hidden">
+    <div class="resultBox">
+      <div id="resultIcon">🏆</div>
+      <h1 id="resultTitle">VICTORY!</h1>
+      <p id="resultDescription">The enemy kingdom has fallen.</p>
+      <button id="restart">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
