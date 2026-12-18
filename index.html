@@ -2,65 +2,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROYAL ARENA</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111b2b">
+<title>ROYAL ARENA</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div id="loading">ROYAL ARENA<br><small>Loading battlefield...</small></div>
+<div id="loading">
+  <div class="loading-logo">⚔ ROYAL ARENA</div>
+  <div class="loading-bar"><span></span></div>
+  <small>PREPARING THE KINGDOM...</small>
+</div>
 
-  <header id="topbar">
-    <div class="brand">⚔ ROYAL ARENA</div>
-    <div class="timer" id="timer">03:00</div>
-    <div class="elixir">
-      <span>✦</span>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-icon">♛</span>
+    <span>ROYAL ARENA</span>
+  </div>
+
+  <div class="battle-center">
+    <div class="round-label">BATTLE 01</div>
+    <div id="timer">03:00</div>
+  </div>
+
+  <div class="elixir">
+    <span class="elixir-icon">✦</span>
+    <div class="elixir-info">
+      <b id="elixirText">5 / 10</b>
       <div class="elixir-track">
         <div id="elixirFill"></div>
       </div>
-      <b id="elixirText">5 / 10</b>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div id="battleInfo">
-      <div class="team blue">
-        <span>BLUE KINGDOM</span>
-        <b id="blueScore">3 TOWERS</b>
-      </div>
-      <div class="team red">
-        <span>RED KINGDOM</span>
-        <b id="redScore">3 TOWERS</b>
+<main>
+  <div id="arenaHeader">
+    <div class="team team-blue">
+      <div class="team-symbol">♛</div>
+      <div>
+        <b>BLUE KINGDOM</b>
+        <small id="blueScore">3 TOWERS</small>
       </div>
     </div>
 
-    <div id="game">
-      <div id="message">CHOOSE A CARD</div>
-      <canvas id="battlefield"></canvas>
-      <div id="hint">Select a card, then click your side of the arena.</div>
-    </div>
-  </main>
+    <div class="vs">VS</div>
 
-  <section id="bottomUI">
-    <div id="selectedInfo">SELECT A TROOP CARD</div>
-    <div id="cards"></div>
-    <div id="bottomBar">
-      <span>✦ ELIXIR</span>
-      <span id="elixirBottom">5 / 10</span>
-      <span id="status">READY FOR BATTLE</span>
-    </div>
-  </section>
-
-  <div id="resultScreen" class="hidden">
-    <div class="resultBox">
-      <div id="resultIcon">🏆</div>
-      <h1 id="resultTitle">VICTORY!</h1>
-      <p id="resultDescription">The enemy kingdom has fallen.</p>
-      <button id="restart">PLAY AGAIN</button>
+    <div class="team team-red">
+      <div>
+        <b>RED KINGDOM</b>
+        <small id="redScore">3 TOWERS</small>
+      </div>
+      <div class="team-symbol">♛</div>
     </div>
   </div>
 
-  <script type="module" src="game.js"></script>
+  <div id="game">
+    <canvas id="battlefield"></canvas>
+    <div id="message">BATTLE BEGINS!</div>
+    <div id="hint">SELECT A CARD TO DEPLOY</div>
+  </div>
+</main>
+
+<section id="bottomUI">
+  <div class="deck-heading">
+    <span>YOUR BATTLE DECK</span>
+    <span id="selectedInfo">SELECT A CARD</span>
+  </div>
+
+  <div id="cards"></div>
+
+  <div id="bottomBar">
+    <div class="energy-label">✦ ELIXIR <b id="elixirBottom">5 / 10</b></div>
+    <div id="status">READY FOR BATTLE</div>
+    <div class="deck-label">ROYAL DECK</div>
+  </div>
+</section>
+
+<div id="resultScreen" class="hidden">
+  <div class="resultBox">
+    <div id="resultIcon">🏆</div>
+    <div class="result-subtitle">BATTLE COMPLETED</div>
+    <h1 id="resultTitle">VICTORY!</h1>
+    <p id="resultDescription"></p>
+    <button id="restart">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="game.js"></script>
 </body>
 </html>
