@@ -1,0 +1,405 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101820;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #101820;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: center;
+}
+
+#loading small {
+  font-size: 12px;
+  margin-top: 18px;
+  color: #8ca6bc;
+  letter-spacing: 2px;
+}
+
+#topbar {
+  height: 65px;
+  background: linear-gradient(90deg,#152c43,#24384d,#401c29);
+  border-bottom: 2px solid #d4a64e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  color: #f5cf75;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.timer {
+  background: #101820;
+  border: 2px solid #d5aa55;
+  padding: 9px 22px;
+  border-radius: 8px;
+  color: #ffe29b;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.elixir {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e6a5ff;
+  font-size: 13px;
+}
+
+.elixir > span {
+  font-size: 25px;
+  color: #d68bff;
+}
+
+.elixir-track {
+  width: 100px;
+  height: 12px;
+  background: #321c42;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #c18ae6;
+}
+
+#elixirFill {
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg,#a43de2,#f0aaff);
+  transition: width .2s;
+}
+
+main {
+  height: calc(100vh - 245px);
+  min-height: 260px;
+  position: relative;
+}
+
+#battleInfo {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 10px;
+  background: #101820dd;
+}
+
+.team b {
+  font-size: 12px;
+}
+
+.blue {
+  border-left: 3px solid #389aff;
+  color: #8fcaff;
+}
+
+.red {
+  border-right: 3px solid #ff5353;
+  color: #ffaaaa;
+  text-align: right;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#battlefield {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: manipulation;
+}
+
+#message {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffe49d;
+  text-shadow: 0 2px 8px black;
+  pointer-events: none;
+  text-align: center;
+}
+
+#hint {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 10px;
+  background: #101820bb;
+  padding: 7px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#bottomUI {
+  height: 180px;
+  background: linear-gradient(180deg,#202e3c,#101820);
+  border-top: 3px solid #bd9145;
+  padding: 8px 15px;
+  position: relative;
+  z-index: 5;
+}
+
+#selectedInfo {
+  text-align: center;
+  font-size: 10px;
+  color: #c7d7e9;
+  margin-bottom: 8px;
+  height: 13px;
+}
+
+#cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 9px;
+  height: 105px;
+}
+
+.card {
+  position: relative;
+  width: 95px;
+  min-width: 0;
+  max-width: 125px;
+  flex: 1;
+  border: 2px solid #b1a1a0;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#526d84,#26394d);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 2px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+  box-shadow: 0 4px 8px #0008;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #ffdb7e;
+}
+
+.card.selected {
+  transform: translateY(-10px);
+  border: 3px solid #ffe078;
+  box-shadow: 0 0 15px #eabf55;
+}
+
+.card.unavailable {
+  filter: grayscale(.8);
+  opacity: .5;
+}
+
+.card .emoji {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.card .name {
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.card .cost {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  background: #a44ed2;
+  border: 2px solid #f0c8ff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  font-size: 9px;
+  color: #c6d7e7;
+}
+
+#status {
+  color: #a8d9ff;
+}
+
+#resultScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #07111bee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#resultScreen.hidden {
+  display: none;
+}
+
+.resultBox {
+  width: min(90%,400px);
+  padding: 40px 25px;
+  text-align: center;
+  border: 2px solid #d5ad60;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#263d53,#101820);
+  box-shadow: 0 0 50px #d2a14b44;
+}
+
+#resultIcon {
+  font-size: 65px;
+}
+
+#resultTitle {
+  margin: 15px 0;
+  font-size: 30px;
+  color: #ffdc8d;
+}
+
+.resultBox p {
+  color: #b5c8da;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+#restart {
+  margin-top: 25px;
+  background: linear-gradient(90deg,#c18c38,#f3d27c);
+  color: #17202b;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 30px;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  #topbar {
+    height: 55px;
+    padding: 0 8px;
+  }
+
+  .brand {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .timer {
+    font-size: 16px;
+    padding: 7px 10px;
+  }
+
+  .elixir {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .elixir-track {
+    width: 48px;
+    height: 9px;
+  }
+
+  main {
+    height: calc(100dvh - 220px);
+  }
+
+  #bottomUI {
+    height: 165px;
+    padding: 7px 5px;
+  }
+
+  #cards {
+    gap: 4px;
+    height: 100px;
+  }
+
+  .card {
+    border-radius: 7px;
+    padding: 5px 1px;
+  }
+
+  .card .emoji {
+    font-size: 27px;
+  }
+
+  .card .name {
+    font-size: 7px;
+  }
+
+  .card .cost {
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+
+  #hint {
+    font-size: 8px;
+  }
+
+  .team {
+    font-size: 8px;
+    padding: 6px;
+  }
+
+  .team b {
+    font-size: 9px;
+  }
+}
