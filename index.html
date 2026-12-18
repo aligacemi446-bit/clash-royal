@@ -2,95 +2,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111b2b">
-<title>ROYAL ARENA</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROYAL ARENA</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="game">
+        <header>
+            <h1>👑 ROYAL ARENA</h1>
+            <div id="status">BATTLE ARENA</div>
+        </header>
 
-<div id="loading">
-  <div class="loading-logo">⚔ ROYAL ARENA</div>
-  <div class="loading-bar"><span></span></div>
-  <small>PREPARING THE KINGDOM...</small>
-</div>
+        <div id="arena"></div>
 
-<header id="topbar">
-  <div class="brand">
-    <span class="brand-icon">♛</span>
-    <span>ROYAL ARENA</span>
-  </div>
+        <div id="hud">
+            <div id="timer">03:00</div>
+            <div id="elixir">
+                <span>ELIXIR</span>
+                <strong id="elixirValue">5</strong>
+                <div id="elixirBar"><div id="elixirFill"></div></div>
+            </div>
+        </div>
 
-  <div class="battle-center">
-    <div class="round-label">BATTLE 01</div>
-    <div id="timer">03:00</div>
-  </div>
+        <div id="cards">
+            <button class="card" data-card="Knight">
+                <span>⚔️</span><b>KNIGHT</b><small>3</small>
+            </button>
+            <button class="card" data-card="Archer">
+                <span>🏹</span><b>ARCHER</b><small>3</small>
+            </button>
+            <button class="card" data-card="Giant">
+                <span>🛡️</span><b>GIANT</b><small>5</small>
+            </button>
+            <button class="card" data-card="Wizard">
+                <span>🔥</span><b>WIZARD</b><small>4</small>
+            </button>
+            <button class="card" data-card="Goblin">
+                <span>👺</span><b>GOBLIN</b><small>2</small>
+            </button>
+            <button class="card" data-card="Dragon">
+                <span>🐉</span><b>DRAGON</b><small>5</small>
+            </button>
+            <button class="card" data-card="Fireball">
+                <span>☄️</span><b>FIREBALL</b><small>4</small>
+            </button>
+            <button class="card" data-card="Skeleton">
+                <span>💀</span><b>SKELETON</b><small>2</small>
+            </button>
+        </div>
 
-  <div class="elixir">
-    <span class="elixir-icon">✦</span>
-    <div class="elixir-info">
-      <b id="elixirText">5 / 10</b>
-      <div class="elixir-track">
-        <div id="elixirFill"></div>
-      </div>
+        <div id="bottom">
+            <button id="soundButton">🔊 SOUND ON</button>
+            <button id="restartButton">↻ RESTART</button>
+        </div>
+
+        <div id="message">
+            <h2 id="messageTitle">VICTORY!</h2>
+            <button onclick="location.reload()">PLAY AGAIN</button>
+        </div>
     </div>
-  </div>
-</header>
 
-<main>
-  <div id="arenaHeader">
-    <div class="team team-blue">
-      <div class="team-symbol">♛</div>
-      <div>
-        <b>BLUE KINGDOM</b>
-        <small id="blueScore">3 TOWERS</small>
-      </div>
-    </div>
-
-    <div class="vs">VS</div>
-
-    <div class="team team-red">
-      <div>
-        <b>RED KINGDOM</b>
-        <small id="redScore">3 TOWERS</small>
-      </div>
-      <div class="team-symbol">♛</div>
-    </div>
-  </div>
-
-  <div id="game">
-    <canvas id="battlefield"></canvas>
-    <div id="message">BATTLE BEGINS!</div>
-    <div id="hint">SELECT A CARD TO DEPLOY</div>
-  </div>
-</main>
-
-<section id="bottomUI">
-  <div class="deck-heading">
-    <span>YOUR BATTLE DECK</span>
-    <span id="selectedInfo">SELECT A CARD</span>
-  </div>
-
-  <div id="cards"></div>
-
-  <div id="bottomBar">
-    <div class="energy-label">✦ ELIXIR <b id="elixirBottom">5 / 10</b></div>
-    <div id="status">READY FOR BATTLE</div>
-    <div class="deck-label">ROYAL DECK</div>
-  </div>
-</section>
-
-<div id="resultScreen" class="hidden">
-  <div class="resultBox">
-    <div id="resultIcon">🏆</div>
-    <div class="result-subtitle">BATTLE COMPLETED</div>
-    <h1 id="resultTitle">VICTORY!</h1>
-    <p id="resultDescription"></p>
-    <button id="restart">PLAY AGAIN</button>
-  </div>
-</div>
-
-<script type="module" src="game.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.min.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>
